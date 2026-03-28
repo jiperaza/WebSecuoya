@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Secuoya — IA centrada en el humano</title>
+  <meta name="description"
+    content="Ayudamos a ONG y organizaciones a usar IA responsable para tomar mejores decisiones, cuidar a sus equipos y demostrar impacto real.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      /* Superhuman Vibrant Palette */
+      --bg: #FAFAFA;
+      /* Background */
+      --surface: #FFFFFF;
+      /* Tarjetas */
+      --text: #141E59;
+      /* Deep Blue (Text) replacing Charcoal */
+      --text-dim: #334155;
+      /* Slate 700 */
+      --text-muted: #64748B;
+      /* Slate 500 */
+      --border: #E2E8F0;
+      /* Slate 200 */
+
+      --primary: #FF8C00;
+      /* Electric Amber */
+      --primary-dim: rgba(255, 140, 0, 0.1);
+      --primary-dark: #141E59;
+      /* Deep Blue */
+      --cyan: #06B6D4;
+      /* Vivid Cyan */
+      --cyan-dim: rgba(6, 182, 212, 0.1);
+      --amber: #FF8C00;
+      /* Electric Amber */
+      --amber-dim: rgba(255, 140, 0, 0.1);
+      --accent-muted: #06B6D4;
+
+      --font-sans: 'Inter', sans-serif;
+      --font-heading: 'Outfit', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+
+      --max-w: 1100px;
+      --radius: 12px;
+      --shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      /* Ethereal soft */
+      --shadow-hover: 0 20px 50px rgba(0, 0, 0, 0.15);
+      /* Ethereal deep */
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      opacity: 0;
+      animation: fadeInBody 0.5s ease-out forwards;
+    }
+
+    @keyframes fadeInBody {
+      to {
+        opacity: 1;
+      }
+    }
+
+    /* UTILS */
+    .container {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      letter-spacing: -0.5px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 15px;
+      font-size: 15px;
+      text-decoration: none;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+
+    .btn-primary {
+      background: var(--amber);
+      color: #FFFFFF;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--amber);
+    }
+
+    .btn-primary:hover {
+      background: #E67E22;
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border-color: var(--border);
+      color: var(--text);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--text-dim);
+      background: #FFFFFF;
+      box-shadow: var(--shadow);
+      transform: translateY(-2px);
+    }
+
+    /* NAV */
+    nav {
+      background: rgba(255, 255, 255, 0.7);
+      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 100;
+      transition: all 0.3s ease;
+    }
+
+    .nav-inner {
+      height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 20px;
+      font-family: var(--font-heading);
+      color: var(--text);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo svg {
+      width: 24px;
+      height: 24px;
+      color: var(--primary);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+    }
+
+    .nav-links a {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-dim);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .nav-btn {
+      padding: 8px 16px;
+      font-size: 13px;
+    }
+
+    /* HERO (SUPERHUMAN AMBIENT LIGHT) */
+    .hero {
+      padding: 200px 0 140px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      /* Ambient Light Gradient: Deep Blue with Vivid Cyan & Amber glows */
+      background: radial-gradient(circle at 80% -20%, rgba(6, 182, 212, 0.5) 0%, transparent 60%),
+        radial-gradient(circle at 20% 120%, rgba(255, 140, 0, 0.2) 0%, transparent 50%),
+        linear-gradient(135deg, var(--primary-dark) 0%, #0A0F24 100%);
+    }
+
+    /* Canvas background will go here */
+    #hero-canvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      opacity: 0.8;
+      pointer-events: none;
+    }
+
+    .hero .container {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: var(--primary-dim);
+      color: var(--primary);
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 32px;
+      font-family: var(--font-mono);
+    }
+
+    .hero h1 {
+      font-family: var(--font-heading);
+      font-size: clamp(48px, 6vw, 72px);
+      line-height: 1.05;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      margin-bottom: 24px;
+      color: #FFFFFF;
+      max-width: 900px;
+      margin-left: auto;
+      margin-right: auto;
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    .hero p {
+      font-size: 20px;
+      color: rgba(255, 255, 255, 0.85);
+      max-width: 680px;
+      margin: 0 auto 50px;
+      font-weight: 400;
+    }
+
+    /* ROUTING / TWO PATHS (GLASSMORPHISM) */
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .path-btn {
+      padding: 16px 36px;
+      font-size: 16px;
+      letter-spacing: 0.3px;
+    }
+
+    /* Glassmorphism Outline Button */
+    .btn-glass {
+      background: rgba(255, 255, 255, 0.1);
+      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: #FFFFFF;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    }
+
+    .btn-glass:hover {
+      background: rgba(255, 255, 255, 0.2);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.2);
+      border-color: rgba(255, 255, 255, 0.5);
+    }
+
+    .btn-glass:active {
+      transform: scale(0.98);
+    }
+
+    /* Glowing Primary Button */
+    .btn-glow {
+      background: var(--primary);
+      color: #FFFFFF;
+      border: 1px solid var(--primary);
+      box-shadow: 0 0 20px rgba(255, 140, 0, 0.4);
+    }
+
+    .btn-glow:hover {
+      background: var(--primary);
+      filter: brightness(110%);
+      transform: translateY(-2px);
+      box-shadow: 0 0 30px rgba(255, 140, 0, 0.6);
+    }
+
+    .btn-glow:active {
+      transform: scale(0.98);
+    }
+
+    /* STORYTELLING SECTIONS (SANDWICH STYLE) */
+    .story-section {
+      padding: 140px 0;
+      background: white;
+      text-align: center;
+    }
+
+    .story-section.alternate {
+      background: var(--bg);
+    }
+
+    .story-large-text {
+      font-size: clamp(28px, 4vw, 42px);
+      line-height: 1.3;
+      font-weight: 500;
+      color: var(--primary-dark);
+      max-width: 800px;
+      margin: 0 auto 40px;
+      letter-spacing: -0.02em;
+    }
+
+    .story-medium-text {
+      font-size: 20px;
+      color: var(--text-dim);
+      max-width: 700px;
+      margin: 0 auto 50px;
+    }
+
+    .paths-container {
+      margin-top: 50px;
+    }
+
+    .big-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 60px;
+      margin-top: 80px;
+      text-align: left;
+      max-width: 800px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .big-step {
+      display: flex;
+      gap: 40px;
+      align-items: flex-start;
+    }
+
+    .big-step-number {
+      font-family: var(--font-heading);
+      font-size: 72px;
+      font-weight: 700;
+      color: var(--amber);
+      line-height: 0.8;
+    }
+
+    .big-step-content h3 {
+      font-family: var(--font-heading);
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 16px;
+      letter-spacing: -0.02em;
+    }
+
+    .big-step-content p {
+      font-size: 20px;
+      color: var(--text-dim);
+      line-height: 1.6;
+    }
+
+    .video-placeholder {
+      width: 100%;
+      max-width: 900px;
+      height: 500px;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.4));
+      -webkit-backdrop-filter: blur(20px);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      box-shadow: var(--shadow-hover);
+      margin: 0 auto 60px;
+      border-radius: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .video-placeholder::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: radial-gradient(circle at center, transparent 0%, rgba(0, 0, 0, 0.02) 100%);
+      pointer-events: none;
+    }
+
+    .play-btn {
+      width: 80px;
+      height: 80px;
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+      transition: all 0.3s ease;
+      cursor: pointer;
+      z-index: 2;
+    }
+
+    .play-btn:hover {
+      transform: scale(1.1);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+    }
+
+    .play-btn svg {
+      width: 30px;
+      height: 30px;
+      color: var(--text);
+      margin-left: 4px;
+    }
+
+    .proof-stats {
+      display: flex;
+      justify-content: center;
+      gap: 60px;
+      margin-top: 40px;
+    }
+
+    .stat-number {
+      font-family: var(--font-heading);
+      font-size: 64px;
+      font-weight: 700;
+      color: var(--cyan);
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .stat-label {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .footer-grid {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 40px;
+    }
+
+    .footer-copy {
+      font-size: 14px;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    /* ETHEREAL SCROLL ANIMATIONS (Scrollytelling) */
+    .reveal-up {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 1s cubic-bezier(0.4, 0, 0.2, 1), transform 1s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .reveal-scale {
+      opacity: 0;
+      transform: scale(0.95) translateY(20px);
+      transition: opacity 1s cubic-bezier(0.4, 0, 0.2, 1), transform 1s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .reveal-visible {
+      opacity: 1 !important;
+      transform: translate(0, 0) scale(1) !important;
+    }
+
+    /* Stagger Delays for child elements */
+    .delay-100 {
+      transition-delay: 100ms;
+    }
+
+    .delay-200 {
+      transition-delay: 200ms;
+    }
+
+    .delay-300 {
+      transition-delay: 300ms;
+    }
+
+    .delay-400 {
+      transition-delay: 400ms;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 36px;
+      }
+
+      .hero h1 {
+        font-size: 42px;
+      }
+
+      .big-step {
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .proof-stats {
+        flex-direction: column;
+        gap: 40px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav>
+    <div class="container nav-inner">
+      <a href="#" class="logo">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path
+            d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM11 7H13V13H11V7ZM11 15H13V17H11V15Z"
+            fill="currentColor" /> <!-- Placeholder Icon -->
+        </svg>
+        Secuoya
+      </a>
+      <div class="nav-links">
+        <a href="#rutas">Rutas</a>
+        <a href="#metodo">Método</a>
+        <a href="#servicios">Servicios</a>
+        <a href="mailto:j.peraza@feyalegria.org" class="btn btn-primary nav-btn">Agendar Discovery</a>
+      </div>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <canvas id="hero-canvas"></canvas>
+    <div class="container">
+      <div class="hero-badge">IA Responsable & Impacto Social</div>
+      <h1>Tú ayudas al mundo.<br>Nosotros te ayudamos a ti.</h1>
+      <p>Secuoya hace que la IA y datos funcionen para equipos que construyen el futuro. Sin barreras, sin promesas
+        vacías.</p>
+      <div class="hero-actions">
+        <a href="#rutas" class="btn btn-glass path-btn">Quiero fortalecer mi ONG</a>
+        <a href="mailto:j.peraza@feyalegria.org?subject=Secuoya%20Solutions" class="btn btn-glow path-btn">Necesito un
+          Sprint (Empresas)</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="story-section">
+    <div class="container">
+      <h2 class="story-large-text reveal-up">Tienes datos por todas partes. Los reportes toman semanas. Sabes que la IA
+        podría
+        ayudar, pero suena a un riesgo enorme de privacidad.</h2>
+      <p class="story-medium-text reveal-up delay-100">Lo entendemos. Por eso construimos un sistema que te organiza,
+        asegura tu información
+        y te hace mover mucho más rápido en unas pocas semanas. Así funciona:</p>
+
+      <div class="big-steps">
+        <div class="big-step reveal-up delay-100">
+          <div class="big-step-number">1</div>
+          <div class="big-step-content">
+            <h3>Entendemos dónde estás.</h3>
+            <p>No empezamos construyendo nada. Hacemos un diagnóstico rápido (Impact & AI Readiness) para ver tus datos
+              reales, el riesgo y encontrar victorias inmediatas en menos de 4 semanas.</p>
+          </div>
+        </div>
+
+        <div class="big-step reveal-up delay-200">
+          <div class="big-step-number">2</div>
+          <div class="big-step-content">
+            <h3>Automatizamos lo aburrido.</h3>
+            <p>Tomamos ese reporte que a tu equipo le toma días y lo bajamos a minutos (AI Wrapping Sprint). Y lo
+              hacemos con soberanía de datos, para que tu información sensible nunca quede expuesta.</p>
+          </div>
+        </div>
+
+        <div class="big-step reveal-up delay-300">
+          <div class="big-step-number">3</div>
+          <div class="big-step-content">
+            <h3>Hacemos que tus números hablen.</h3>
+            <p>Te entregamos un panel limpio y claro (Impact Dashboards) para que ver tu impacto sea tan fácil como leer
+              una notificación. Los donantes lo aman. Tu equipo también.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="story-section alternate">
+    <div class="container">
+      <h2 class="story-large-text reveal-up">Ver para creer.</h2>
+      <p class="story-medium-text reveal-up delay-100">Conoce cómo Jota y el equipo de Secuoya actúan como puente entre
+        la tecnología
+        compleja y las necesidades reales de tu equipo.</p>
+
+      <div class="video-placeholder reveal-scale delay-200">
+        <div class="play-btn">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M8 5v14l11-7z" />
+          </svg>
+        </div>
+      </div>
+
+      <p class="story-medium-text reveal-up">Nosotros no hacemos promesas al aire. Medimos el <em>Before</em> y el
+        <em>After</em>.
+        Porque sin baseline, todo es un cuento.</p>
+
+      <div class="proof-stats">
+        <div class="stat reveal-up delay-100">
+          <span class="stat-number">70%</span>
+          <span class="stat-label">Menos tiempo en reportes</span>
+        </div>
+        <div class="stat reveal-up delay-200">
+          <span class="stat-number">30</span>
+          <span class="stat-label">Días para resultados</span>
+        </div>
+        <div class="stat reveal-up delay-300">
+          <span class="stat-number">100%</span>
+          <span class="stat-label">Soberanía de datos</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="rutas" class="story-section">
+    <div class="container">
+      <h2 class="story-large-text reveal-up">¿Listo para hacer que los datos trabajen para ti?</h2>
+      <p class="story-medium-text reveal-up delay-100">Mantenemos las cosas simples.</p>
+
+      <div class="hero-actions paths-container reveal-up delay-200">
+        <a href="mailto:j.peraza@feyalegria.org?subject=Secuoya%20ONG" class="btn btn-outline path-btn">Quiero
+          fortalecer mi ONG</a>
+        <a href="mailto:j.peraza@feyalegria.org?subject=Secuoya%20Solutions" class="btn btn-primary path-btn">Necesito
+          un Sprint (Servicio)</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="logo">Secuoya</div>
+        <div style="font-size: 13px; color: var(--text-muted);">Bogotá, Colombia</div>
+      </div>
+      <div class="footer-copy">
+        © 2026 Secuoya Solutions SAS BIC & Secuoya ONG.
+        <br />
+        Cada ruta define entidad emisora y alcance antes de propuesta.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Canvas Animation for Hero: Connecting Dots
+    const canvas = document.getElementById('hero-canvas');
+    const ctx = canvas.getContext('2d');
+    let width, height;
+    let particles = [];
+
+    function resize() {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = document.querySelector('.hero').offsetHeight + 200;
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    class Particle {
+      constructor() {
+        this.x = Math.random() * width;
+        this.y = Math.random() * height;
+        this.vx = (Math.random() - 0.5) * 0.5;
+        this.vy = (Math.random() - 0.5) * 0.5;
+        this.size = Math.random() * 2 + 1;
+      }
+      update() {
+        this.x += this.vx;
+        this.y += this.vy;
+        if (this.x < 0 || this.x > width) this.vx *= -1;
+        if (this.y < 0 || this.y > height) this.vy *= -1;
+      }
+      draw() {
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(6, 182, 212, 0.2)'; // Vivid Cyan dots
+        ctx.fill();
+      }
+    }
+
+    for (let i = 0; i < 60; i++) particles.push(new Particle());
+
+    function animate() {
+      ctx.clearRect(0, 0, width, height);
+      particles.forEach(p => {
+        p.update();
+        p.draw();
+        particles.forEach(p2 => {
+          const dx = p.x - p2.x;
+          const dy = p.y - p2.y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < 150) {
+            ctx.beginPath();
+            ctx.strokeStyle = `rgba(6, 182, 212, ${0.15 * (1 - dist / 150)})`; // Vivid Cyan lines
+            ctx.lineWidth = 1;
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(p2.x, p2.y);
+            ctx.stroke();
+          }
+        });
+      });
+      requestAnimationFrame(animate);
+    }
+    animate();
+
+    // Intersection Observer for Ethereal Scrollytelling Animations
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('reveal-visible');
+        }
+      });
+    }, { threshold: 0.1, rootMargin: "0px 0px -50px 0px" });
+
+    // Attach observer to all elements with our animation classes
+    document.querySelectorAll('.reveal-up, .reveal-scale').forEach(el => observer.observe(el));
+  </script>
+
+</body>
+
+</html>

@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Secuoya - Ethereal Future</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Outfit:wght@300;400;600;700;900&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <!-- Theme Configuration -->
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#0bb4d5", // Vivid Cyan
+                        "primary-dark": "#0891ad",
+                        "secondary": "#FF8C00", // Electric Amber
+                        "deep-blue": "#141E59",
+                        "background-light": "#f5f8f8",
+                        "background-dark": "#0F172A", // Deep Charcoal
+                        "glass-border": "rgba(255, 255, 255, 0.1)",
+                        "glass-bg": "rgba(255, 255, 255, 0.03)",
+                    },
+                    fontFamily: {
+                        "sans": ["Inter", "sans-serif"],
+                        "display": ["Outfit", "sans-serif"],
+                    },
+                    boxShadow: {
+                        "glow-cyan": "0 0 40px -5px rgba(11, 180, 213, 0.5)",
+                        "glow-amber": "0 0 30px -5px rgba(255, 140, 0, 0.6)",
+                        "glass": "0 8px 32px 0 rgba(0, 0, 0, 0.3)",
+                        "inner-light": "inset 0 1px 0 0 rgba(255, 255, 255, 0.15)",
+                    },
+                    borderRadius: {
+                        "2xl": "1rem",
+                        "3xl": "1.5rem",
+                        "4xl": "2.5rem",
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        /* Custom Gradient Animations */
+        @keyframes drift {
+            0% {
+                transform: translate(0, 0);
+            }
+
+            50% {
+                transform: translate(10px, 20px);
+            }
+
+            100% {
+                transform: translate(0, 0);
+            }
+        }
+
+        .animate-drift {
+            animation: drift 10s ease-in-out infinite;
+        }
+
+        /* Hero Background with Sandwich Cinematic Image */
+        .hero-bg {
+            background-image: url('/Users/joseignacioperazagarcia/.gemini/antigravity/brain/01ab956b-699a-44ed-b0ce-d4aad75e7e8f/hero_cinematic_ngo_worker_1771641222924.png');
+            background-size: cover;
+            background-position: center;
+        }
+
+        /* Glassmorphism Utilities */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.03);
+            -webkit-backdrop-filter: blur(16px);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2);
+        }
+
+        .glass-button-secondary {
+            background: rgba(255, 255, 255, 0.05);
+            -webkit-backdrop-filter: blur(8px);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .glass-button-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.4);
+        }
+
+        .text-glow {
+            text-shadow: 0 0 20px rgba(6, 182, 212, 0.5);
+        }
+
+        .fade-mask-bottom {
+            -webkit-mask-image: linear-gradient(to bottom, black 80%, transparent 100%);
+            mask-image: linear-gradient(to bottom, black 80%, transparent 100%);
+        }
+
+        /* ETHEREAL SCROLL ANIMATIONS (Pioneer Corn Scrollytelling) */
+        .reveal-up {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 1s cubic-bezier(0.4, 0, 0.2, 1), transform 1s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .reveal-scale {
+            opacity: 0;
+            transform: scale(0.95) translateY(20px);
+            transition: opacity 1s cubic-bezier(0.4, 0, 0.2, 1), transform 1s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .reveal-visible {
+            opacity: 1 !important;
+            transform: translate(0, 0) scale(1) !important;
+        }
+
+        /* Micro-Interactions */
+        .btn-ethereal {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .btn-ethereal:active {
+            transform: scale(0.98) !important;
+        }
+    </style>
+</head>
+
+<body class="bg-background-dark text-slate-100 font-sans selection:bg-primary selection:text-white overflow-x-hidden">
+    <!-- Navbar -->
+    <nav
+        class="fixed top-0 w-full z-50 transition-all duration-300 backdrop-blur-md border-b border-white/5 bg-deep-blue/20">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="size-8 text-primary animate-pulse">
+                    <svg fill="none" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+                        <path clip-rule="evenodd"
+                            d="M12.0799 24L4 19.2479L9.95537 8.75216L18.04 13.4961L18.0446 4H29.9554L29.96 13.4961L38.0446 8.75216L44 19.2479L35.92 24L44 28.7521L38.0446 39.2479L29.96 34.5039L29.9554 44H18.0446L18.04 34.5039L9.95537 39.2479L4 28.7521L12.0799 24Z"
+                            fill="currentColor" fill-rule="evenodd"></path>
+                    </svg>
+                </div>
+                <h2 class="text-white text-xl font-display font-bold tracking-tight">Secuoya</h2>
+            </div>
+            <div class="hidden md:flex items-center gap-10">
+                <a class="text-slate-300 hover:text-white text-sm font-medium transition-colors" href="#">Soluciones</a>
+                <a class="text-slate-300 hover:text-white text-sm font-medium transition-colors" href="#">Impacto</a>
+                <a class="text-slate-300 hover:text-white text-sm font-medium transition-colors" href="#">Nosotros</a>
+            </div>
+            <button
+                class="hidden md:flex glass-button-secondary rounded-xl px-5 py-2 text-sm font-bold text-white tracking-wide">
+                Login
+            </button>
+        </div>
+    </nav>
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center justify-center overflow-hidden hero-bg fade-mask-bottom"
+        id="home">
+        <!-- AI Video Background -->
+        <video autoplay loop muted playsinline class="absolute top-0 left-0 w-full h-full object-cover">
+            <source src="hero_video.mp4" type="video/mp4">
+        </video>
+
+        <!-- Overlay oscuro para que el texto blanco resalte sobre el video -->
+        <div class="absolute inset-0 bg-[#0b1221]/70"></div>
+        <!-- Abstract light blobs for depth -->
+        <div
+            class="absolute top-1/4 left-1/4 w-[500px] h-[500px] bg-primary/20 rounded-full blur-[100px] animate-drift">
+        </div>
+        <div class="absolute bottom-1/4 right-1/4 w-[600px] h-[600px] bg-deep-blue/40 rounded-full blur-[120px] animate-drift"
+            style="animation-delay: -5s;"></div>
+        <div class="relative z-10 max-w-7xl mx-auto px-6 text-center flex flex-col items-center gap-8 pt-20">
+            <span <span
+                class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs font-medium text-primary tracking-wider uppercase backdrop-blur-sm">
+                <span class="w-2 h-2 rounded-full bg-secondary animate-pulse"></span> IA Responsable & Impacto Social
+            </span>
+            <h1
+                class="font-display font-bold text-5xl md:text-7xl lg:text-8xl leading-tight tracking-tight text-white drop-shadow-2xl max-w-5xl">
+                Tú ayudas al mundo. <br class="hidden md:block" />
+                <span
+                    class="text-transparent bg-clip-text bg-gradient-to-r from-white via-primary-200 to-primary/80">Nosotros
+                    te ayudamos a ti.</span>
+            </h1>
+            <p class="font-light text-lg md:text-xl text-slate-300 max-w-2xl leading-relaxed">
+                Secuoya hace que la IA y datos funcionen para equipos que construyen el futuro. Sin barreras, sin
+                promesas vacías. Justo menos "busywork" y más impacto.
+            </p>
+            <div class="flex flex-col sm:flex-row items-center gap-6 mt-6 reveal-up" style="transition-delay: 200ms;">
+                <button
+                    class="btn-ethereal group relative flex items-center justify-center h-14 px-8 rounded-full bg-secondary text-white font-bold text-base shadow-glow-amber hover:shadow-[0_0_50px_-5px_rgba(255,140,0,0.8)] hover:-translate-y-1">
+                    <span class="relative z-10">Necesito un Sprint</span>
+                </button>
+                <button
+                    class="btn-ethereal glass-button-secondary flex items-center justify-center h-14 px-8 rounded-full text-white font-medium text-base hover:bg-white/10 hover:-translate-y-1">
+                    Quiero fortalecer mi ONG
+                </button>
+            </div>
+        </div>
+        <!-- Bottom fade-in effect to white section -->
+        <div
+            class="absolute bottom-0 left-0 w-full h-32 bg-gradient-to-t from-white to-transparent z-20 pointer-events-none">
+        </div>
+    </section>
+    <!-- Story Section (Light Mode Transition) -->
+    <section class="relative bg-white text-slate-900 py-32 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+                <!-- Core Narrative and Steps -->
+                <div class="flex flex-col gap-8 relative z-10 w-full mb-16">
+                    <div class="w-12 h-1 bg-gradient-to-r from-primary to-secondary rounded-full reveal-up"></div>
+                    <h2 class="font-display font-bold text-4xl md:text-5xl text-slate-900 tracking-tight leading-tight reveal-up"
+                        style="transition-delay: 100ms;">
+                        Tienes datos por todas partes. Los reportes toman semanas. Sabes que la IA podría ayudar, pero
+                        suena a un riesgo enorme de privacidad.
+                    </h2>
+                    <p class="text-xl text-slate-600 leading-relaxed font-light reveal-up"
+                        style="transition-delay: 200ms;">
+                        Lo entendemos. Por eso construimos un sistema que te organiza, asegura tu información y te hace
+                        mover mucho más rápido en unas pocas semanas. Así funciona:
+                    </p>
+                </div>
+
+                <!-- The 3 Steps Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 relative z-10">
+                    <div class="bg-white rounded-3xl p-8 border border-slate-100 shadow-[0_20px_60px_-15px_rgba(0,0,0,0.05)] reveal-up hover:-translate-y-2 transition-transform duration-300"
+                        style="transition-delay: 300ms;">
+                        <span class="text-5xl font-display font-black text-secondary mb-4 block">1</span>
+                        <h3 class="text-2xl font-bold text-slate-900 mb-3 tracking-tight">Entendemos dónde estás.</h3>
+                        <p class="text-slate-600 leading-relaxed">No empezamos construyendo nada. Hacemos un diagnóstico
+                            rápido (Impact & AI Readiness) para ver tus datos reales, el riesgo y encontrar victorias
+                            inmediatas.</p>
+                    </div>
+                    <div class="bg-white rounded-3xl p-8 border border-slate-100 shadow-[0_20px_60px_-15px_rgba(0,0,0,0.05)] reveal-up hover:-translate-y-2 transition-transform duration-300"
+                        style="transition-delay: 400ms;">
+                        <span class="text-5xl font-display font-black text-secondary mb-4 block">2</span>
+                        <h3 class="text-2xl font-bold text-slate-900 mb-3 tracking-tight">Automatizamos lo aburrido.
+                        </h3>
+                        <p class="text-slate-600 leading-relaxed">Tomamos ese reporte que toma días y lo bajamos a
+                            minutos (AI Wrapping Sprint). Y lo hacemos con soberanía de datos para proteger información
+                            sensible.</p>
+                    </div>
+                    <div class="bg-white rounded-3xl p-8 border border-slate-100 shadow-[0_20px_60px_-15px_rgba(0,0,0,0.05)] reveal-up hover:-translate-y-2 transition-transform duration-300"
+                        style="transition-delay: 500ms;">
+                        <span class="text-5xl font-display font-black text-secondary mb-4 block">3</span>
+                        <h3 class="text-2xl font-bold text-slate-900 mb-3 tracking-tight">Tus números hablan.</h3>
+                        <p class="text-slate-600 leading-relaxed">Te entregamos un panel limpio y claro (Impact
+                            Dashboards) para que ver tu impacto sea fácil. Los donantes lo aman. Tu equipo también.</p>
+                    </div>
+                </div>
+            </div>
+            <!-- Deleted the Floating Data Card to make room for the newly requested 3-step grid layout from Sandwich style -->
+        </div>
+        </div>
+        <!-- Fade back to dark -->
+        <div
+            class="absolute bottom-0 left-0 w-full h-40 bg-gradient-to-t from-[#0F172A] to-transparent z-20 pointer-events-none">
+        </div>
+    </section>
+    <!-- Proof Section (Dark & Glass) -->
+    <section class="relative py-32 bg-background-dark overflow-hidden">
+        <!-- Ambient Background Glows -->
+        <div
+            class="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-4xl h-[600px] bg-primary/5 rounded-full blur-[100px] pointer-events-none">
+        </div>
+        <div class="max-w-7xl mx-auto px-6 relative z-10 flex flex-col gap-16">
+
+            <div class="text-center max-w-3xl mx-auto reveal-up">
+                <h2 class="font-display font-bold text-4xl md:text-5xl text-white tracking-tight leading-tight mb-6">Ver
+                    para creer.</h2>
+                <p class="text-xl text-slate-300 leading-relaxed font-light">
+                    Conoce cómo Jota y el equipo de Secuoya actúan como puente entre la tecnología compleja y las
+                    necesidades reales de tu equipo.
+                </p>
+            </div>
+
+            <!-- Video Player Placeholder -->
+            <div
+                class="relative w-full aspect-video md:aspect-[21/9] rounded-3xl glass-panel overflow-hidden shadow-glow-cyan group cursor-pointer btn-ethereal reveal-scale">
+                <!-- Data alt added as requested -->
+                <div class="absolute inset-0 bg-cover bg-center opacity-60 group-hover:opacity-80 transition-opacity duration-700 scale-105 group-hover:scale-100"
+                    data-alt="Abstract luminous data networks connecting across a dark globe"
+                    style="background-image: url('/Users/joseignacioperazagarcia/.gemini/antigravity/brain/01ab956b-699a-44ed-b0ce-d4aad75e7e8f/ethereal_dashboard_hologram_1771641249615.png');">
+                </div>
+                <div class="absolute inset-0 bg-gradient-to-t from-background-dark/90 via-transparent to-transparent">
+                </div>
+                <!-- Play Button -->
+                <div class="absolute inset-0 flex items-center justify-center">
+                    <button
+                        class="size-20 md:size-24 rounded-full bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center text-white transition-all duration-300 hover:scale-110 hover:bg-white/20 shadow-[0_0_40px_-5px_rgba(255,255,255,0.3)]">
+                        <span class="material-symbols-outlined text-5xl ml-1">play_arrow</span>
+                    </button>
+                </div>
+                <div class="absolute bottom-8 left-8 md:bottom-12 md:left-12">
+                    <p class="text-primary font-bold uppercase tracking-widest text-sm mb-2">Video Casos de Éxito</p>
+                    <h3 class="text-white font-display text-2xl md:text-4xl font-bold">Un puente entre datos y humanos
+                    </h3>
+                </div>
+            </div>
+
+            <div class="text-center max-w-2xl mx-auto reveal-up">
+                <p class="text-lg md:text-xl text-slate-300 leading-relaxed font-light">
+                    Nosotros no hacemos promesas al aire. Medimos el <em class="text-white font-medium">Before</em> y el
+                    <em class="text-white font-medium">After</em>. Porque sin baseline, todo es un cuento.
+                </p>
+            </div>
+
+            <!-- Glowing Stats -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 text-center">
+                <div class="flex flex-col items-center gap-4 group reveal-up" style="transition-delay: 100ms;">
+                    <div
+                        class="text-6xl md:text-7xl font-display font-black text-transparent bg-clip-text bg-gradient-to-br from-white to-primary text-glow transition-transform duration-500 group-hover:-translate-y-2">
+                        70%
+                    </div>
+                    <div class="h-1 w-12 bg-primary rounded-full mb-2"></div>
+                    <h3 class="text-xl font-bold text-white">Menos tiempo en reportes</h3>
+                    <p class="text-slate-400 text-sm max-w-[200px]">Automatización inteligente del trabajo repetitivo.
+                    </p>
+                </div>
+                <div class="flex flex-col items-center gap-4 group reveal-up" style="transition-delay: 200ms;">
+                    <div
+                        class="text-6xl md:text-7xl font-display font-black text-transparent bg-clip-text bg-gradient-to-br from-white to-primary text-glow transition-transform duration-500 group-hover:-translate-y-2">
+                        30
+                    </div>
+                    <div class="h-1 w-12 bg-primary rounded-full mb-2"></div>
+                    <h3 class="text-xl font-bold text-white">Días para ver resultados</h3>
+                    <p class="text-slate-400 text-sm max-w-[200px]">Implementación ágil con impacto inmediato.</p>
+                </div>
+                <div class="flex flex-col items-center gap-4 group reveal-up" style="transition-delay: 300ms;">
+                    <div
+                        class="text-6xl md:text-7xl font-display font-black text-transparent bg-clip-text bg-gradient-to-br from-white to-primary text-glow transition-transform duration-500 group-hover:-translate-y-2">
+                        100%
+                    </div>
+                    <div class="h-1 w-12 bg-primary rounded-full mb-2"></div>
+                    <h3 class="text-xl font-bold text-white">Soberanía de datos</h3>
+                    <p class="text-slate-400 text-sm max-w-[200px]">Seguridad absoluta de información sensible.</p>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- The Two Paths / CTA -->
+    <section id="rutas" class="relative py-32 bg-white overflow-hidden text-center">
+        <div class="max-w-4xl mx-auto px-6 relative z-10 flex flex-col items-center gap-8">
+            <h2 class="font-display font-bold text-4xl md:text-5xl text-slate-900 tracking-tight leading-tight reveal-up"
+                style="transition-delay: 100ms;">
+                ¿Listo para hacer que los datos trabajen para ti?
+            </h2>
+            <p class="text-xl text-slate-600 leading-relaxed font-light reveal-up" style="transition-delay: 200ms;">
+                Mantenemos las cosas simples. Elige tu camino.
+            </p>
+            <div class="flex flex-col sm:flex-row items-center gap-6 mt-6 reveal-up" style="transition-delay: 300ms;">
+                <a href="mailto:j.peraza@feyalegria.org?subject=Secuoya%20ONG"
+                    class="btn-ethereal flex items-center justify-center h-14 px-8 rounded-full border-2 border-slate-200 text-slate-700 font-bold text-base hover:border-primary hover:text-primary transition-colors">
+                    Quiero fortalecer mi ONG
+                </a>
+                <a href="mailto:j.peraza@feyalegria.org?subject=Secuoya%20Solutions"
+                    class="btn-ethereal flex items-center justify-center h-14 px-8 rounded-full bg-secondary text-white font-bold text-base shadow-glow-amber hover:shadow-[0_0_50px_-5px_rgba(255,140,0,0.8)] hover:-translate-y-1">
+                    Necesito un Sprint (Servicio)
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/5 bg-[#0b1221] py-16">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-8">
+            <div class="flex items-center gap-3">
+                <div class="size-6 text-slate-500">
+                    <svg fill="none" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+                        <path clip-rule="evenodd"
+                            d="M12.0799 24L4 19.2479L9.95537 8.75216L18.04 13.4961L18.0446 4H29.9554L29.96 13.4961L38.0446 8.75216L44 19.2479L35.92 24L44 28.7521L38.0446 39.2479L29.96 34.5039L29.9554 44H18.0446L18.04 34.5039L9.95537 39.2479L4 28.7521L12.0799 24Z"
+                            fill="currentColor" fill-rule="evenodd"></path>
+                    </svg>
+                </div>
+                <span class="text-slate-500 text-sm font-medium">© 2024 Secuoya Inc.</span>
+            </div>
+            <div class="flex gap-8">
+                <a class="text-slate-400 hover:text-white transition-colors text-sm" href="#">Privacidad</a>
+                <a class="text-slate-400 hover:text-white transition-colors text-sm" href="#">Términos</a>
+                <a class="text-slate-400 hover:text-white transition-colors text-sm" href="#">Contacto</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Intersection Observer for Ethereal Scrollytelling -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('reveal-visible');
+                    }
+                });
+            }, { threshold: 0.1, rootMargin: "0px 0px -50px 0px" });
+
+            document.querySelectorAll('.reveal-up, .reveal-scale').forEach(el => observer.observe(el));
+        });
+    </script>
+</body>
+
+</html>
