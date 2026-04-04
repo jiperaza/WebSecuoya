@@ -437,6 +437,62 @@
       -webkit-mask: linear-gradient(to bottom, black 60%, transparent 100%);
       mask: linear-gradient(to bottom, black 60%, transparent 100%);
     }
+
+    /* ── Mobile responsive fixes ── */
+
+    /* Asegurar que nada se desborde horizontalmente */
+    section, footer, nav {
+      max-width: 100vw;
+      overflow-x: hidden;
+    }
+
+    /* Touch targets mínimos de 44px para accesibilidad */
+    a, button {
+      min-height: 44px;
+    }
+    /* Excepciones: links inline de texto */
+    p a, span a, li a {
+      min-height: unset;
+    }
+
+    /* Botón flotante móvil: respeta safe-area de iOS */
+    .mob-float-btn {
+      bottom: max(1.5rem, env(safe-area-inset-bottom, 1.5rem));
+    }
+
+    @media (max-width: 640px) {
+      .quote-mark {
+        font-size: 3.5rem;
+        margin-bottom: -1rem;
+      }
+
+      /* Bento cards: border-radius reducido en móvil */
+      .bento-card, .bento-card-light {
+        border-radius: 1rem;
+      }
+
+      /* Stats: fuente más pequeña en móvil pequeño */
+      .stat-num {
+        font-size: 4.5rem !important;
+      }
+
+      /* Dashboard: texto del header más pequeño */
+      .holo-card .text-2xl {
+        font-size: 1.25rem;
+      }
+    }
+
+    /* Imagen del equipo: aspect ratio apropiado en móvil */
+    @media (max-width: 768px) {
+      .aspect-square {
+        aspect-ratio: 4/3;
+      }
+    }
+
+    /* Scroll horizontal suave en contenedores de testimoniales */
+    .testimonial-scroll {
+      scroll-snap-type: x mandatory;
+    }
   </style>
 </head>
 
@@ -476,7 +532,7 @@
       </a>
       <!-- Floating Button Mobile Only -->
       <a href="https://calendly.com/secuoya/reunion-25-minutos" target="_blank"
-        class="md:hidden flex fixed bottom-4 right-4 z-[100] items-center gap-2 bg-primary text-white px-4 py-2.5 rounded-xl font-bold shadow-glow-cyan hover:-translate-y-1 transition-all duration-300 text-xs">
+        class="mob-float-btn md:hidden flex fixed right-4 z-[100] items-center gap-2 bg-primary text-white px-4 py-3 rounded-xl font-bold shadow-glow-cyan hover:-translate-y-1 transition-all duration-300 text-sm">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
             d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
@@ -492,13 +548,13 @@
     </div>
     <!-- Mobile menu -->
     <div id="mob-menu"
-      class="hidden md:hidden px-6 pb-4 flex flex-col gap-3 bg-[#0F172A]/95 backdrop-blur-md border-t border-white/5">
+      class="hidden px-6 pb-4 flex-col gap-3 bg-[#0F172A]/95 backdrop-blur-md border-t border-white/5">
       <a href="#soluciones"
-        class="text-slate-300 hover:text-white text-sm font-medium py-2 transition-colors">Solutions</a>
+        class="text-slate-300 hover:text-white text-sm font-medium py-3 transition-colors block">Solutions</a>
       <a href="#impacto"
-        class="text-slate-300 hover:text-white text-sm font-medium py-2 transition-colors">Results</a>
+        class="text-slate-300 hover:text-white text-sm font-medium py-3 transition-colors block">Results</a>
       <a href="#contacto"
-        class="text-slate-300 hover:text-white text-sm font-medium py-2 transition-colors">Contact</a>
+        class="text-slate-300 hover:text-white text-sm font-medium py-3 transition-colors block">Contact</a>
       <div class="flex items-center gap-3 pt-4 mt-2 border-t border-white/10 text-sm font-semibold">
         <a href="index.html" class="text-white/50 hover:text-white transition-colors">ES</a>
         <span class="text-white/30">|</span>
@@ -550,18 +606,18 @@
       <div class="reveal flex flex-col items-center gap-0 max-w-5xl w-full" style="transition-delay:.1s">
 
         <!-- Número gigante + descripción al lado -->
-        <div class="flex items-center justify-center gap-5 leading-none">
+        <div class="flex items-center justify-center gap-3 sm:gap-5 leading-none">
           <span class="font-display font-black text-white drop-shadow-2xl tabular-nums"
-            style="font-size:clamp(6rem,18vw,17rem);line-height:1">9</span>
+            style="font-size:clamp(5rem,16vw,17rem);line-height:1">9</span>
           <div class="flex flex-col items-start gap-0.5">
             <span class="font-display font-light text-white leading-tight"
-              style="font-size:clamp(1.4rem,3.8vw,3.2rem)">hours<br />a week</span>
+              style="font-size:clamp(1.25rem,4.5vw,3.2rem)">hours<br />a week</span>
           </div>
         </div>
 
         <!-- Dolor: tono apagado para jerarquía -->
         <p class="font-display font-light text-slate-400 text-center leading-snug mt-3 max-w-3xl"
-          style="font-size:clamp(1rem,2.5vw,2rem)">
+          style="font-size:clamp(1rem,3vw,2rem)">
           lost in reports, approvals, and spreadsheets.
         </p>
         <!-- Micro-fuente -->
@@ -576,7 +632,7 @@
 
         <!-- Promesa: cyan, bold, cierre de argumento -->
         <p class="font-display font-bold text-primary text-center leading-tight mt-5"
-          style="font-size:clamp(1.3rem,3.2vw,2.6rem)">
+          style="font-size:clamp(1.15rem,3.5vw,2.6rem)">
           First visible improvement in 14 days. <br> the first complete process in 28 days.
         </p>
       </div>
@@ -611,7 +667,7 @@
   <!-- ═══════════════════════════════════════════════
      EL POR QUÉ — Scrollytelling
 ════════════════════════════════════════════════ -->
-  <section class="relative py-32 bg-[#F8F4EF] overflow-hidden">
+  <section class="relative py-16 md:py-32 bg-[#F8F4EF] overflow-hidden">
     <div
       class="absolute inset-0 bg-[radial-gradient(ellipse_80%_50%_at_50%_-20%,rgba(200,100,30,0.06),transparent)] pointer-events-none">
     </div>
@@ -643,7 +699,7 @@
 
       <!-- Founder voice — Human Story (Sandwich: conecta emocionalmente, no vendas features) -->
       <div
-        class="reveal mt-12 px-8 py-6 max-w-2xl mx-auto flex items-start gap-5 rounded-2xl border border-secondary/20 bg-gradient-to-br from-[#fff7f0] to-[#fff]"
+        class="reveal mt-12 px-4 sm:px-8 py-6 max-w-2xl mx-auto flex items-start gap-4 sm:gap-5 rounded-2xl border border-secondary/20 bg-gradient-to-br from-[#fff7f0] to-[#fff]"
         style="transition-delay:.4s">
         <div class="avatar bg-gradient-to-br from-[#FF8C00] to-[#e05c00] text-white flex-shrink-0 mt-1">JP</div>
         <div class="text-left">
@@ -661,7 +717,7 @@
   <!-- ═══════════════════════════════════════════════
      IA RESPONSABLE — Definición concreta
 ════════════════════════════════════════════════ -->
-  <section class="relative py-20 bg-[#080e1c] overflow-hidden border-t border-white/5">
+  <section class="relative py-12 md:py-20 bg-[#080e1c] overflow-hidden border-t border-white/5">
     <div class="max-w-5xl mx-auto px-6 relative z-10">
       <div class="text-center mb-12">
         <span class="reveal text-primary text-xs font-semibold tracking-widest uppercase">What we call</span>
@@ -752,7 +808,7 @@
   <!-- ═══════════════════════════════════════════════
      BENTO GRID — 3 Pasos
 ════════════════════════════════════════════════ -->
-  <section id="soluciones" class="relative py-32 bg-[#FAFAFA] overflow-hidden">
+  <section id="soluciones" class="relative py-16 md:py-32 bg-[#FAFAFA] overflow-hidden">
     <div
       class="absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[500px] bg-primary/4 rounded-full blur-[120px] pointer-events-none">
     </div>
@@ -887,7 +943,7 @@
   <!-- ═══════════════════════════════════════════════
      PERSONAS — Voces reales
 ════════════════════════════════════════════════ -->
-  <section class="relative py-24 bg-[#080e1c] overflow-hidden border-t border-white/5">
+  <section class="relative py-14 md:py-24 bg-[#080e1c] overflow-hidden border-t border-white/5">
     <div
       class="absolute inset-0 bg-[radial-gradient(ellipse_70%_40%_at_50%_100%,rgba(11,180,213,0.05),transparent)] pointer-events-none">
     </div>
@@ -911,7 +967,7 @@
 
           <!-- T1 — ONG -->
           <div
-            class="group relative rounded-[22px] min-w-[320px] md:min-w-[400px] h-[480px] md:w-1/3 flex-none snap-center reveal overflow-hidden border border-white/10"
+            class="group relative rounded-[22px] w-[85vw] min-w-[280px] md:min-w-[400px] h-[420px] md:h-[480px] md:w-1/3 flex-none snap-center reveal overflow-hidden border border-white/10"
             style="transition-delay:.1s">
             <!-- Background Image taking full space -->
             <img src="./assets/ana.png" alt="Ana María R."
@@ -940,7 +996,7 @@
 
           <!-- T2 — Empresa — destacado -->
           <div
-            class="group relative rounded-[22px] min-w-[320px] md:min-w-[400px] h-[480px] md:w-1/3 flex-none snap-center reveal overflow-hidden border border-secondary/30 shadow-glow-amber"
+            class="group relative rounded-[22px] w-[85vw] min-w-[280px] md:min-w-[400px] h-[420px] md:h-[480px] md:w-1/3 flex-none snap-center reveal overflow-hidden border border-secondary/30 shadow-glow-amber"
             style="transition-delay:.2s">
             <img src="./assets/carlos.png" alt="Carlos P."
               class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
@@ -965,7 +1021,7 @@
 
           <!-- T3 — ONG internacional -->
           <div
-            class="group relative rounded-[22px] min-w-[320px] md:min-w-[400px] h-[480px] md:w-1/3 flex-none snap-center reveal overflow-hidden border border-white/10"
+            class="group relative rounded-[22px] w-[85vw] min-w-[280px] md:min-w-[400px] h-[420px] md:h-[480px] md:w-1/3 flex-none snap-center reveal overflow-hidden border border-white/10"
             style="transition-delay:.3s">
             <img src="./assets/laura.png" alt="Laura V."
               class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
@@ -991,17 +1047,17 @@
         </div><!-- /testimonials grid -->
 
         <!-- Salesforce-style Carousel Nav -->
-        <div class="absolute -bottom-2 right-4 flex items-center gap-3">
+        <div class="flex items-center justify-end gap-3 mt-4">
           <button
-            class="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center text-white hover:bg-white/10 transition-colors">
+            class="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center text-white hover:bg-white/10 transition-colors" aria-label="Previous">
             ←
           </button>
           <button
-            class="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center text-white hover:bg-white/10 transition-colors">
+            class="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center text-white hover:bg-white/10 transition-colors" aria-label="Pause">
             | |
           </button>
           <button
-            class="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center text-white hover:bg-white/10 transition-colors">
+            class="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center text-white hover:bg-white/10 transition-colors" aria-label="Next">
             →
           </button>
         </div>
@@ -1046,7 +1102,7 @@
   <!-- ═══════════════════════════════════════════════
      NUESTRO EQUIPO — Fotografía colectiva
 ════════════════════════════════════════════════ -->
-  <section class="relative py-20 bg-[#FAFAFA] overflow-hidden">
+  <section class="relative py-12 md:py-20 bg-[#FAFAFA] overflow-hidden">
     <div class="max-w-6xl mx-auto px-6 relative z-10 flex flex-col md:flex-row items-center gap-12">
       <!-- Texto -->
       <div class="flex-1">
@@ -1079,7 +1135,7 @@
   <!-- ═══════════════════════════════════════════════
      ALIANZA TECNOLÓGICA — Salesforce + Granna
 ════════════════════════════════════════════════ -->
-  <section id="impacto" class="relative py-28 bg-[#0a1020] overflow-hidden">
+  <section id="impacto" class="relative py-16 md:py-28 bg-[#0a1020] overflow-hidden">
     <div
       class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-primary/4 rounded-full blur-[140px] pointer-events-none">
     </div>
@@ -1198,7 +1254,7 @@
   <!-- ═══════════════════════════════════════════════
      ALIANZA TECNOLÓGICA — Salesforce + Granna (DESTACADO)
 ════════════════════════════════════════════════ -->
-  <section class="relative py-28 bg-[#F0F7FF] overflow-hidden border-t border-[#0bb4d5]/20">
+  <section class="relative py-16 md:py-28 bg-[#F0F7FF] overflow-hidden border-t border-[#0bb4d5]/20">
     <div
       class="absolute inset-0 bg-[radial-gradient(ellipse_60%_40%_at_50%_50%,rgba(0,161,224,0.08),transparent)] pointer-events-none">
     </div>
@@ -1209,12 +1265,12 @@
       <div class="text-center mb-12">
         <!-- Salesforce official cloud logo -->
         <div class="reveal flex justify-center mb-6">
-          <div class="flex items-center gap-3 px-6 py-3 rounded-full border border-[#00A1E0]/30 bg-white shadow-md">
-            <svg class="w-8 h-8" fill="#00A1E0" viewBox="0 0 52 38" xmlns="http://www.w3.org/2000/svg">
+          <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 px-4 sm:px-6 py-3 rounded-full border border-[#00A1E0]/30 bg-white shadow-md">
+            <svg class="w-8 h-8 flex-shrink-0" fill="#00A1E0" viewBox="0 0 52 38" xmlns="http://www.w3.org/2000/svg">
               <path
                 d="M21.7 8.1C23.7 5.6 26.7 4 30 4c5.3 0 9.7 3.7 10.9 8.6.9-.4 1.9-.6 2.9-.6C47.7 12 51 15.3 51 19.4s-3.3 7.4-7.2 7.4H9.2C5.2 26.8 2 23.5 2 19.4c0-3.7 2.6-6.8 6.1-7.3.1-2.2 1.9-4 4.1-4 1 0 1.9.3 2.6.9C15.9 6.2 18.4 4 21.3 4h.2l.2.1z" />
             </svg>
-            <span class="text-[#00A1E0] font-bold text-lg tracking-tight">Salesforce Partner</span>
+            <span class="text-[#00A1E0] font-bold text-base sm:text-lg tracking-tight">Salesforce Partner</span>
             <span
               class="bg-[#00A1E0]/10 text-[#00A1E0] text-xs font-semibold px-2.5 py-1 rounded-full border border-[#00A1E0]/25">Agentforce
               AI Specialist</span>
@@ -1308,7 +1364,7 @@
   <!-- ═══════════════════════════════════════════════
      CTA FINAL — Formulario de contacto
 ════════════════════════════════════════════════ -->
-  <section id="contacto" class="relative py-28 bg-[#0F172A] overflow-hidden">
+  <section id="contacto" class="relative py-16 md:py-28 bg-[#0F172A] overflow-hidden">
     <div
       class="absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-[400px] bg-secondary/6 rounded-full blur-[100px] pointer-events-none">
     </div>
@@ -1486,12 +1542,12 @@
           </div>
           <p class="text-slate-500 text-sm max-w-xs">The human side of AI. We empower your team's intelligence with responsible technology — with data sovereignty by default.</p>
         </div>
-        <div class="flex gap-8">
+        <div class="flex flex-wrap gap-6 sm:gap-8">
           <a href="#soluciones" class="text-slate-500 hover:text-white transition-colors text-sm">Solutions</a>
           <a href="#impacto" class="text-slate-500 hover:text-white transition-colors text-sm">Results</a>
           <a href="#contacto" class="text-slate-500 hover:text-white transition-colors text-sm">Let's talk</a>
         </div>
-        <p class="text-slate-700 text-xs">© 2026 Secuoya · <a href="privacidad.html"
+        <p class="text-slate-700 text-xs flex-shrink-0">© 2026 Secuoya · <a href="privacidad.html"
             class="hover:text-slate-400 transition-colors">Privacy Policy</a> · <a href="terminos.html"
             class="hover:text-slate-400 transition-colors">Terms of Use</a></p>
       </div>
@@ -1515,8 +1571,20 @@
         /* ── 2. Mobile menu ── */
         const mobToggle = document.getElementById("mob-toggle");
         const mobMenu = document.getElementById("mob-menu");
-        mobToggle.addEventListener("click", () => mobMenu.classList.toggle("hidden"));
-        mobMenu.querySelectorAll("a").forEach(a => a.addEventListener("click", () => mobMenu.classList.add("hidden")));
+        mobToggle.addEventListener("click", () => {
+          const isOpen = !mobMenu.classList.contains("hidden");
+          if (isOpen) {
+            mobMenu.classList.add("hidden");
+            mobMenu.classList.remove("flex");
+          } else {
+            mobMenu.classList.remove("hidden");
+            mobMenu.classList.add("flex");
+          }
+        });
+        mobMenu.querySelectorAll("a").forEach(a => a.addEventListener("click", () => {
+          mobMenu.classList.add("hidden");
+          mobMenu.classList.remove("flex");
+        }));
 
         /* ── 3. Scroll reveal (IntersectionObserver) ── */
         const revealObs = new IntersectionObserver((entries) => {
