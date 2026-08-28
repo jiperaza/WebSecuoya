@@ -3,3 +3,6 @@
 node_modules/
 .env
 *.md
+# Puente a Demeter (conocimiento fuera del repo de codigo)
+.demeter
+.claude/settings.local.json
